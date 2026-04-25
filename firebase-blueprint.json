@@ -1,0 +1,44 @@
+{
+  "entities": {
+    "Analysis": {
+      "title": "Finance Analysis",
+      "description": "Stores user financial inputs and AI-generated coaching results.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "The UID of the user who owns this analysis." },
+        "input": {
+          "type": "object",
+          "properties": {
+            "income": { "type": "number" },
+            "rent": { "type": "number" },
+            "food": { "type": "number" },
+            "transport": { "type": "number" },
+            "other": { "type": "number" },
+            "city": { "type": "string" },
+            "skills": { "type": "string" }
+          },
+          "required": ["income", "rent", "food", "transport", "other", "city", "skills"]
+        },
+        "result": {
+          "type": "object",
+          "properties": {
+            "summary": { "type": "string" },
+            "advice": { "type": "string" },
+            "savingsPlan": { "type": "string" },
+            "businessIdeas": { "type": "array", "items": { "type": "string" } },
+            "recommendation": { "type": "string" }
+          },
+          "required": ["summary", "advice", "savingsPlan", "businessIdeas", "recommendation"]
+        },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "input", "result", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/analyses/{analysisId}": {
+      "schema": "Analysis",
+      "description": "User's financial analysis records."
+    }
+  }
+}
